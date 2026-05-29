@@ -1,0 +1,15 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Music_Management.Models;
+
+public class Composer
+{
+	[Key]
+	public int Id { get; set; }
+
+	[Required(ErrorMessage = "Tên nhạc sĩ không được để trống")]
+	public string Name { get; set; } = string.Empty;
+
+	public string Biography { get; set; } = string.Empty;
+	public string ImageUrl { get; set; } = string.Empty;
+}

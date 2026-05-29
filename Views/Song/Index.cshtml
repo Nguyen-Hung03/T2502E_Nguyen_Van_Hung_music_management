@@ -1,0 +1,396 @@
+@model Music_Management.ViewModels.SongIndexViewModel
+@{
+    Layout = null;
+    var hasSongs = Model.Songs != null && Model.Songs.Any();
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Danh sách bài hát</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(13, 110, 253, 0.14), transparent 26%),
+                radial-gradient(circle at top right, rgba(32, 201, 151, 0.14), transparent 22%),
+                linear-gradient(180deg, #f8fbff 0%, #eef4ff 58%, #eaf1fb 100%);
+            min-height: 100vh;
+            color: #162033;
+        }
+
+        .page-shell {
+            width: min(1360px, calc(100% - 24px));
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.86);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+        }
+
+        .soft-border {
+            border-color: rgba(148, 163, 184, 0.18) !important;
+        }
+
+        .song-cover {
+            width: 74px;
+            height: 74px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            background: #eef4ff;
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+        }
+
+        .lyrics-preview {
+            max-width: 460px;
+            color: #51607a;
+            font-size: .93rem;
+            line-height: 1.7;
+        }
+
+        .table > :not(caption) > * > * {
+            background-color: transparent;
+            color: #172033;
+            border-bottom-color: rgba(148, 163, 184, 0.16);
+        }
+
+        .table thead th {
+            font-size: .78rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: #64748b;
+            border-bottom-color: rgba(148, 163, 184, 0.22);
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+        }
+
+        .table tbody tr:hover {
+            background-color: rgba(59, 130, 246, 0.04);
+        }
+
+        .song-meta {
+            min-width: 280px;
+        }
+
+        .modal-content {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+            color: #172033;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+        }
+
+        .badge-soft {
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            background: rgba(255, 255, 255, 0.9);
+            color: #334155 !important;
+        }
+
+        audio {
+            width: 100%;
+        }
+
+        .hero-panel {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-panel::after {
+            content: "";
+            position: absolute;
+            inset: auto -60px -80px auto;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.16), transparent 68%);
+            pointer-events: none;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 4vw, 3.4rem);
+            letter-spacing: -0.04em;
+            line-height: 1.05;
+        }
+
+        .hero-subtitle {
+            color: #5c6b82;
+            max-width: 760px;
+        }
+
+        .stat-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 1.25rem;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+        }
+
+        .section-label {
+            color: #64748b;
+            font-size: .82rem;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+        }
+
+        .table-wrap {
+            overflow: hidden;
+        }
+
+        .btn {
+            border-radius: 0.9rem;
+        }
+
+        .form-control,
+        .form-control:focus {
+            border-radius: 0.95rem;
+        }
+
+        .page-link {
+            border-radius: 0.9rem !important;
+            margin: 0 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container page-shell py-4 py-lg-5">
+        <nav class="navbar navbar-expand-lg navbar-light glass-card soft-border rounded-4 px-3 px-lg-4 mb-4">
+            <div class="container-fluid px-0">
+                <a class="navbar-brand fw-bold fs-4 text-primary" href="#">Music Management</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#songNavbar" aria-controls="songNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="songNavbar">
+                    <div class="ms-auto text-secondary small mt-3 mt-lg-0 fw-medium">
+                        Tìm kiếm, nghe thử và phân trang bài hát
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="row g-4 align-items-stretch mb-4">
+            <div class="col-12 col-xl-8">
+                <div class="glass-card soft-border rounded-4 p-4 h-100 hero-panel">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
+                        <div>
+                            <span class="badge rounded-pill text-bg-primary-subtle text-primary mb-3 px-3 py-2">Danh sách bài hát</span>
+                            <h1 class="hero-title fw-bold mb-3">Quản lý và phát bài hát</h1>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge rounded-pill badge-soft text-light px-3 py-2">Trang @Model.CurrentPage / @Math.Max(Model.TotalPages, 1)</span>
+                            <span class="badge rounded-pill badge-soft text-light px-3 py-2">@Model.Songs.Count() bài trên trang</span>
+                            <a asp-action="Create" asp-controller="Song" class="btn btn-primary fw-semibold px-3">+ Thêm mới</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-xl-4">
+                <div class="glass-card soft-border rounded-4 p-4 h-100">
+                    <form asp-action="Index" asp-controller="Song" method="get" class="d-grid gap-3">
+                        <div>
+                            <div class="section-label mb-2">Tìm kiếm theo Title</div>
+                            <input id="searchTerm" name="searchTerm" value="@Model.SearchTerm" type="text" class="form-control form-control-lg border-0 shadow-sm" placeholder="Nhập tên bài hát..." />
+                        </div>
+                        <div class="d-flex flex-column flex-sm-row gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg flex-fill fw-semibold">Tìm kiếm</button>
+                            <a asp-action="Index" asp-controller="Song" class="btn btn-outline-secondary btn-lg flex-fill fw-semibold">Xóa lọc</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card p-3 p-lg-4 mb-4">
+            <div class="row g-3">
+                <div class="col-12 col-md-4">
+                    <div class="p-3 rounded-4 bg-white border border-1 border-opacity-10 shadow-sm">
+                        <div class="section-label mb-2">Bài trên trang</div>
+                        <div class="fs-3 fw-bold text-dark">@Model.Songs.Count()</div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="p-3 rounded-4 bg-white border border-1 border-opacity-10 shadow-sm">
+                        <div class="section-label mb-2">Trang hiện tại</div>
+                        <div class="fs-3 fw-bold text-dark">@Model.CurrentPage</div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="p-3 rounded-4 bg-white border border-1 border-opacity-10 shadow-sm">
+                        <div class="section-label mb-2">Tổng số trang</div>
+                        <div class="fs-3 fw-bold text-dark">@Math.Max(Model.TotalPages, 1)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card soft-border rounded-4 p-3 p-lg-4 table-wrap">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 table-borderless">
+                    <thead>
+                        <tr>
+                            <th scope="col">Bài hát</th>
+                            <th scope="col">Lời bài hát</th>
+                            <th scope="col">Ca sĩ</th>
+                            <th scope="col">Nhạc sĩ</th>
+                            <th scope="col">Phát hành</th>
+                            <th scope="col">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (hasSongs)
+                        {
+                            foreach (var song in Model.Songs)
+                            {
+                                <tr>
+                                    <td class="song-meta">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <img class="song-cover" src="@(string.IsNullOrWhiteSpace(song.ThumbnailUrl) ? "https://via.placeholder.com/120x120?text=Song" : song.ThumbnailUrl)" alt="@song.Title" />
+                                            <div>
+                                                <div class="fw-bold fs-6 text-dark">@song.Title</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="lyrics-preview">@Html.Raw(song.Lyrics)</div>
+                                    </td>
+                                    <td>
+                                        <span class="badge rounded-pill text-bg-info-subtle text-info-emphasis px-3 py-2">@(song.Singer?.Name ?? "Chưa có")</span>
+                                    </td>
+                                    <td>
+                                        <span class="badge rounded-pill text-bg-warning-subtle text-warning-emphasis px-3 py-2">@(song.Composer?.Name ?? "Chưa có")</span>
+                                    </td>
+                                    <td>
+                                        <span class="text-secondary">@song.ReleaseDate.ToString("dd/MM/yyyy")</span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <button type="button"
+                                                    class="btn btn-primary btn-sm fw-semibold js-play-song"
+                                                    data-title="@song.Title"
+                                                    data-singer="@(song.Singer?.Name ?? "Không rõ")"
+                                                    data-audio="@song.Mp3Link"
+                                                    data-thumb="@(string.IsNullOrWhiteSpace(song.ThumbnailUrl) ? "https://via.placeholder.com/120x120?text=Song" : song.ThumbnailUrl)">
+                                                Play
+                                            </button>
+                                            <a class="btn btn-info btn-sm fw-semibold text-dark" asp-action="Details" asp-controller="Song" asp-route-id="@song.Id">Chi tiết</a>
+                                            <a class="btn btn-warning btn-sm fw-semibold text-dark" asp-action="Edit" asp-controller="Song" asp-route-id="@song.Id">Sửa</a>
+                                            <a class="btn btn-outline-secondary btn-sm fw-semibold" href="@song.Mp3Link" target="_blank" rel="noopener">Mở file</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6">
+                                    <div class="text-center py-5 text-secondary">
+                                        Không tìm thấy bài hát nào phù hợp với từ khóa hiện tại.
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        @if (Model.TotalPages > 1)
+        {
+            <nav class="d-flex justify-content-center mt-4" aria-label="Song pagination">
+                <ul class="pagination pagination-lg flex-wrap justify-content-center mb-0">
+                    @if (Model.CurrentPage > 1)
+                    {
+                        <li class="page-item">
+                            <a class="page-link text-primary border-0 shadow-sm" asp-action="Index" asp-controller="Song" asp-route-searchTerm="@Model.SearchTerm" asp-route-page="@(Model.CurrentPage - 1)">Previous</a>
+                        </li>
+                    }
+
+                    @for (var i = 1; i <= Model.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                            <a class="page-link @(i == Model.CurrentPage ? "bg-primary border-primary text-white fw-bold shadow-sm" : "text-primary border-0 shadow-sm")"
+                               asp-action="Index"
+                               asp-controller="Song"
+                               asp-route-searchTerm="@Model.SearchTerm"
+                               asp-route-page="@i">@i</a>
+                        </li>
+                    }
+
+                    @if (Model.CurrentPage < Model.TotalPages)
+                    {
+                        <li class="page-item">
+                            <a class="page-link text-primary border-0 shadow-sm" asp-action="Index" asp-controller="Song" asp-route-searchTerm="@Model.SearchTerm" asp-route-page="@(Model.CurrentPage + 1)">Next</a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        }
+
+    </div>
+
+    <div class="modal fade" id="playerModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content rounded-4">
+                <div class="modal-header border-secondary-subtle">
+                    <div>
+                        <h5 class="modal-title fw-bold" id="playerTitle">Bài hát</h5>
+                        <div class="text-secondary small" id="playerSinger">Ca sĩ</div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="playerThumb" src="" alt="thumbnail" class="img-fluid rounded-4 mb-3 d-none" />
+                    <audio id="audioPlayer" controls></audio>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            const modalElement = document.getElementById('playerModal');
+            const modal = new bootstrap.Modal(modalElement);
+            const audioPlayer = document.getElementById('audioPlayer');
+            const playerTitle = document.getElementById('playerTitle');
+            const playerSinger = document.getElementById('playerSinger');
+            const playerThumb = document.getElementById('playerThumb');
+
+            document.querySelectorAll('.js-play-song').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    const title = button.getAttribute('data-title') || 'Bài hát';
+                    const singer = button.getAttribute('data-singer') || 'Ca sĩ';
+                    const audio = button.getAttribute('data-audio') || '';
+                    const thumb = button.getAttribute('data-thumb') || '';
+
+                    playerTitle.textContent = title;
+                    playerSinger.textContent = singer;
+                    audioPlayer.src = audio;
+
+                    if (thumb) {
+                        playerThumb.src = thumb;
+                        playerThumb.classList.remove('d-none');
+                    } else {
+                        playerThumb.classList.add('d-none');
+                    }
+
+                    modal.show();
+                    audioPlayer.play().catch(function () { });
+                });
+            });
+
+            modalElement.addEventListener('hidden.bs.modal', function () {
+                audioPlayer.pause();
+                audioPlayer.removeAttribute('src');
+                audioPlayer.load();
+            });
+        })();
+    </script>
+</body>
+</html>
