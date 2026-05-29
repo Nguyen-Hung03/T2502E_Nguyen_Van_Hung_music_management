@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\Music_Management.props" />
-</Project>

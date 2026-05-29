@@ -126,20 +126,30 @@ namespace Music_Management.Migrations
             modelBuilder.Entity("Music_Management.Models.Song", b =>
                 {
                     b.HasOne("Music_Management.Models.Composer", "Composer")
-                        .WithMany()
+                        .WithMany("Songs")
                         .HasForeignKey("ComposerId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Music_Management.Models.Singer", "Singer")
-                        .WithMany()
+                        .WithMany("Songs")
                         .HasForeignKey("SingerId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Composer");
 
                     b.Navigation("Singer");
+                });
+
+            modelBuilder.Entity("Music_Management.Models.Composer", b =>
+                {
+                    b.Navigation("Songs");
+                });
+
+            modelBuilder.Entity("Music_Management.Models.Singer", b =>
+                {
+                    b.Navigation("Songs");
                 });
 #pragma warning restore 612, 618
         }

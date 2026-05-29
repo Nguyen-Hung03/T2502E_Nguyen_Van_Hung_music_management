@@ -118,11 +118,6 @@ E:\C#\Music_Managemnet\Music_Management\obj\Debug\net8.0\Music_Management.RazorA
 E:\C#\Music_Managemnet\Music_Management\obj\Debug\net8.0\Music_Management.RazorAssemblyInfo.cs
 E:\C#\Music_Managemnet\Music_Management\obj\Debug\net8.0\staticwebassets.build.json
 E:\C#\Music_Managemnet\Music_Management\obj\Debug\net8.0\staticwebassets.development.json
-E:\C#\Music_Managemnet\Music_Management\obj\Debug\net8.0\staticwebassets\msbuild.Music_Management.Microsoft.AspNetCore.StaticWebAssets.props
-E:\C#\Music_Managemnet\Music_Management\obj\Debug\net8.0\staticwebassets\msbuild.build.Music_Management.props
-E:\C#\Music_Managemnet\Music_Management\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.Music_Management.props
-E:\C#\Music_Managemnet\Music_Management\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.Music_Management.props
-E:\C#\Music_Managemnet\Music_Management\obj\Debug\net8.0\staticwebassets.pack.json
 E:\C#\Music_Managemnet\Music_Management\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 E:\C#\Music_Managemnet\Music_Management\obj\Debug\net8.0\scopedcss\bundle\Music_Management.styles.css
 E:\C#\Music_Managemnet\Music_Management\obj\Debug\net8.0\scopedcss\projectbundle\Music_Management.bundle.scp.css
@@ -134,3 +129,11 @@ E:\C#\Music_Managemnet\Music_Management\obj\Debug\net8.0\Music_Management.genrun
 E:\C#\Music_Managemnet\Music_Management\obj\Debug\net8.0\ref\Music_Management.dll
 E:\C#\Music_Managemnet\Music_Management\bin\Debug\net8.0\CloudinaryDotNet.dll
 E:\C#\Music_Managemnet\Music_Management\bin\Debug\net8.0\Newtonsoft.Json.dll
+E:\C#\Music_Managemnet\Music_Management\obj\Debug\net8.0\Music_Management.sourcelink.json
+E:\C#\Music_Managemnet\Music_Management\bin\Debug\net8.0\Music_Management.staticwebassets.endpoints.json
+E:\C#\Music_Managemnet\Music_Management\obj\Debug\net8.0\rpswa.dswa.cache.json
+E:\C#\Music_Managemnet\Music_Management\obj\Debug\net8.0\rjimswa.dswa.cache.json
+E:\C#\Music_Managemnet\Music_Management\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
+E:\C#\Music_Managemnet\Music_Management\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
+E:\C#\Music_Managemnet\Music_Management\obj\Debug\net8.0\staticwebassets.build.json.cache
+E:\C#\Music_Managemnet\Music_Management\obj\Debug\net8.0\staticwebassets.build.endpoints.json
