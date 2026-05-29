@@ -12,4 +12,6 @@ public class Composer
 
 	public string Biography { get; set; } = string.Empty;
 	public string ImageUrl { get; set; } = string.Empty;
+
+	public virtual ICollection<Song> Songs { get; set; } = new List<Song>();
 }
